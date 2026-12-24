@@ -2,21 +2,16 @@ local button = script.Parent
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local Debris = game:GetService("Debris")
-
 button.Anchored = true
 button.Material = Enum.Material.Neon
 button.Color = Color3.new(1, 0, 0)
-
 local click = Instance.new("ClickDetector")
 click.MaxActivationDistance = 50
 click.Parent = button
-
--- Надпись над кнопкой
 local gui = Instance.new("BillboardGui")
 gui.Size = UDim2.fromScale(14, 3)
 gui.StudsOffset = Vector3.new(0, 5, 0)
 gui.Parent = button
-
 local label = Instance.new("TextLabel")
 label.Size = UDim2.fromScale(1, 1)
 label.BackgroundTransparency = 1
@@ -25,13 +20,9 @@ label.TextColor3 = Color3.new(1, 1, 1)
 label.TextStrokeTransparency = 0
 label.Text = "НАЖМИ МЕНЯ!"
 label.Parent = gui
-
 local function randomColor()
 	return Color3.fromHSV(math.random(), 1, 1)
 end
-
-
--- Счёт игроков (справа вверху)
 local function setup(player)
 	local stats = Instance.new("Folder")
 	stats.Name = "leaderstats"
@@ -42,16 +33,13 @@ local function setup(player)
 end
 Players.PlayerAdded:Connect(setup)
 for _, player in Players:GetPlayers() do setup(player) end
-
 local function addScore(player, amount)
 	local stats = player:FindFirstChild("leaderstats")
 	if stats then stats["Очки"].Value += amount end
 end
-
 local function randomSpot(height)
 	return button.Position + Vector3.new(math.random(-35, 35), height, math.random(-35, 35))
 end
-
 local function block(pos, size, color, life)
 	local p = Instance.new("Part")
 	p.Size = size
@@ -63,16 +51,12 @@ local function block(pos, size, color, life)
 	Debris:AddItem(p, life)
 	return p
 end
-
--- Вызывает функцию, когда игрок касается детали
 local function onPlayer(part, action)
 	part.Touched:Connect(function(hit)
 		local player = Players:GetPlayerFromCharacter(hit.Parent)
 		if player then action(player, hit.Parent) end
 	end)
 end
-
-
 local function disco()
 	local time = Lighting.ClockTime
 	Lighting.ClockTime = 0
@@ -98,7 +82,6 @@ local function disco()
 	Lighting.ClockTime = time
 	Lighting.Ambient = Color3.fromRGB(70, 70, 70)
 end
-
 local function giants()
 	for _, player in Players:GetPlayers() do
 		if player.Character then player.Character:ScaleTo(4) end
@@ -108,7 +91,6 @@ local function giants()
 		if player.Character then player.Character:ScaleTo(1) end
 	end
 end
-
 local function lava()
 	local floor = block(button.Position * Vector3.new(1, 0, 1) + Vector3.new(0, 0.5, 0), Vector3.new(80, 1, 80), Color3.new(1, 0.3, 0), 18)
 	floor.Transparency = 0.6
@@ -116,7 +98,7 @@ local function lava()
 	for i = 1, 30 do
 		block(randomSpot(0) * Vector3.new(1, 0, 1) + Vector3.new(0, 3, 0), Vector3.new(8, 1, 8), randomColor(), 18)
 	end
-	task.wait(3) -- время залезть на платформу
+	task.wait(3)
 	local hurt = {}
 	onPlayer(floor, function(player, character)
 		local humanoid = character:FindFirstChildOfClass("Humanoid")
@@ -128,7 +110,6 @@ local function lava()
 	end)
 	task.wait(15)
 end
-
 local function paint()
 	for x = -5, 5 do
 		for z = -5, 5 do
@@ -144,7 +125,6 @@ local function paint()
 	end
 	task.wait(20)
 end
-
 local function rainbow()
 	for _, player in Players:GetPlayers() do
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
@@ -171,7 +151,6 @@ local function rainbow()
 	end
 	task.wait(15)
 end
-
 local events = {
 	{name = "РАДУЖНЫЙ СЛЕД! БЕГИ!", run = rainbow},
 	{name = "ДИСКОТЕКА!", run = disco},
@@ -179,9 +158,7 @@ local events = {
 	{name = "ПОЛ ЭТО ЛАВА!", run = lava},
 	{name = "РАСКРАСЬ ПОЛ!", run = paint},
 }
-
 local busy = false
-
 click.MouseClick:Connect(function()
 	if busy then return end
 	busy = true
