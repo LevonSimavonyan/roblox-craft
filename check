@@ -1,0 +1,11 @@
+local gui = Instance.new("ScreenGui", game.Players.LocalPlayer:WaitForChild("PlayerGui"))
+gui.ResetOnSpawn = false
+local text = Instance.new("TextLabel", gui)
+text.Size = UDim2.new(1, 0, 0, 50)
+text.TextSize = 30
+text.Text = "Привет ребята, вы самые крутые!"
+while true do
+	text.Position = UDim2.new(1, 0, 0, 0)
+	text:TweenPosition(UDim2.new(-1, 0, 0, 0), "Out", "Linear", 8)
+	task.wait(8)
+end
