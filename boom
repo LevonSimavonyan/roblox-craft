@@ -1,0 +1,27 @@
+if not ready then return end
+	ready = false
+	local bullet = Instance.new("Part")
+	bullet.Shape = Enum.PartType.Ball
+	bullet.Size = Vector3.new(2, 2, 2)
+	bullet.Material = Enum.Material.Neon
+	bullet.Color = Color3.new(1, 0.5, 0)
+	bullet.Anchored = true
+	bullet.CanCollide = false
+	bullet.CanQuery = false
+	bullet.Position = tool.Handle.Position
+	bullet.Parent = workspace
+
+	local time = (target - bullet.Position).Magnitude / 150
+	game.TweenService:Create(bullet, TweenInfo.new(time, Enum.EasingStyle.Linear), {Position = target}):Play()
+
+	task.delay(time, function()
+		local boom = Instance.new("Explosion")
+		boom.Position = target
+		boom.BlastRadius = 15
+		boom.BlastPressure = 1000000
+		boom.DestroyJointRadiusPercent = 0 
+		boom.Parent = workspace
+		bullet:Destroy()
+	end)
+	task.wait(0.5)
+	ready = true
